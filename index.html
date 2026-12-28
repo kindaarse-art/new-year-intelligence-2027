@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171815">
+  <title>YOUR FUTURE IS CLASSIFIED</title>
+  <style>
+    :root { color-scheme: dark; --bg:#171815; --paper:#eee9dc; --muted:#aaa79d; --red:#b7473d; --gold:#c8aa70; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--bg); color:var(--paper); font-family:Arial,Helvetica,sans-serif; }
+    main { width:min(760px,100%); margin:0 auto; padding:30px 24px 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid #625e53; padding-bottom:16px; color:#c6c1b4; font-size:11px; letter-spacing:.16em; }
+    .stamp { border:1px solid var(--red); color:#e36c60; padding:7px 10px; font-size:10px; letter-spacing:.14em; transform:rotate(-3deg); white-space:nowrap; }
+    .eyebrow { margin-top:58px; color:var(--gold); font-size:11px; letter-spacing:.2em; }
+    h1 { margin:14px 0 8px; max-width:700px; font-family:Georgia,serif; font-weight:normal; font-size:clamp(38px,8vw,72px); line-height:.98; letter-spacing:-.045em; }
+    .translation { margin:0; color:var(--gold); font-family:Georgia,serif; font-size:clamp(19px,4vw,27px); }
+    .rule { height:1px; background:#625e53; margin:34px 0 28px; }
+    .fileline { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:11px; letter-spacing:.12em; }
+    .name { margin:22px 0 10px; font-family:Georgia,serif; font-size:32px; font-weight:normal; }
+    .message { max-width:560px; color:#d0ccbf; font-size:16px; line-height:1.65; }
+    .status { display:inline-block; margin-top:24px; padding:10px 12px; border:1px solid #7e403a; color:#e36c60; font-size:10px; letter-spacing:.15em; }
+    footer { margin-top:64px; border-top:1px solid #625e53; padding-top:14px; color:#89867d; font-size:10px; letter-spacing:.12em; }
+    @media (max-width:480px) { main{padding:22px 20px 36px} .eyebrow{margin-top:48px} .fileline{font-size:9px} }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span>NEW YEAR INTELLIGENCE SERVICE</span>
+      <span class="stamp">TOP SECRET</span>
+    </header>
+    <div class="eyebrow">PERSONAL FORECAST · 2027</div>
+    <h1>YOUR FUTURE<br>IS CLASSIFIED.</h1>
+    <p class="translation">Твоё будущее засекречено.</p>
+    <div class="rule"></div>
+    <div class="fileline"><span>PERSONAL DOSSIER</span><span id="file-number">AGENT FILE № 001 / 2027</span></div>
+    <h2 class="name" id="guest-name">Ваше досье</h2>
+    <p class="message">Ваше персональное досье зарегистрировано. Прогноз на 2027 год готовится к рассекречиванию. Загляните сюда немного позже.</p>
+    <div class="status">AWAITING DECLASSIFICATION · ОЖИДАЕТ РАССЕКРЕЧИВАНИЯ</div>
+    <footer>STRICTLY PERSONAL · FOR THE EYES OF THE ADDRESSEE ONLY</footer>
+  </main>
+  <script>
+    const guests = {
+      mika:"Мика", svyat:"Свят", armik:"Армик", vlad:"Влад", vova:"Вова",
+      zheka:"Жека", adam:"Адам", ksyusha:"Ксюша", lena:"Лена", dasha:"Даша",
+      vanya:"Ваня", danya:"Даня", vitalik:"Виталик", zhenya:"Женя", anton:"Антон",
+      tokha:"Тоха", nastya:"Настя", elmir:"Эльмир"
+    };
+    const params = new URLSearchParams(location.search);
+    const id = (params.get("to") || "mika").toLowerCase();
+    const name = guests[id];
+    if (name) {
+      document.getElementById("guest-name").textContent = name;
+      document.getElementById("file-number").textContent =
+        "AGENT FILE № " + String(Object.keys(guests).indexOf(id) + 1).padStart(3,"0") + " / 2027";
+    } else {
+      document.getElementById("guest-name").textContent = "Персональное досье";
+      document.getElementById("file-number").textContent = "AGENT FILE / 2027";
+    }
+  </script>
+</body>
+</html>
